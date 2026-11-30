@@ -20,9 +20,9 @@ function Rich({ text }) {
 function CopyBox({ title, text, example }) {
   const [ok, setOk] = useState(false);
   const copy = async () => {
-  const full = example ? `${text}\n\nВот для примера:\n${example.text}` : text;
-  try { await navigator.clipboard.writeText(full); setOk(true); setTimeout(() => setOk(false), 1800); } catch {}
-};
+    const full = example ? `${text}\n\nВот для примера:\n${example.text}` : text;
+    try { await navigator.clipboard.writeText(full); setOk(true); setTimeout(() => setOk(false), 1800); } catch {}
+  };
   return (
     <div className="copybox">
       <div className="copybox-head"><span>{title}</span><button className="hbtn" onClick={copy}>{ok ? "Скопировано ✓" : "Скопировать"}</button></div>
@@ -56,7 +56,7 @@ function Block({ b, id, headings }) {
   );
   if (b.img) return <Shots list={b.img} />;
   if (b.gallery) return <Shots list={b.gallery} big={false} />;
-  if (b.copy) return <CopyBox title={b.copy.title} text={b.copy.text} />;
+  if (b.copy) return <CopyBox title={b.copy.title} text={b.copy.text} example={b.copy.example} />;
   if (b.quote) return <blockquote className="quote"><b>{b.quote.title}</b><p>{b.quote.text}</p></blockquote>;
   if (b.note) return <div className="note"><Rich text={b.note} /></div>;
   if (b.warning) return <div className="warning"><Rich text={b.warning} /></div>;
